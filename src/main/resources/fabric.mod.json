@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "bawanmod",
+  "version": "1.0.0",
+  "name": "Ba-wan Mod",
+  "description": "Rideable and edible Ba-wan mod for 26.3!",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.example.bawanmod.BawanMod"],
+    "client": ["com.example.bawanmod.BawanModClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
+
