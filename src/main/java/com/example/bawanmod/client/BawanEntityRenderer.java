@@ -1,10 +1,11 @@
 package com.example.bawanmod.client;
 
 import com.example.bawanmod.entity.BawanEntity;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
 
 public class BawanEntityRenderer extends MobRenderer<BawanEntity, LivingEntityRenderState, BawanEntityModel> {
@@ -27,7 +28,6 @@ public class BawanEntityRenderer extends MobRenderer<BawanEntity, LivingEntityRe
 
     @Override
     protected RenderType getRenderType(LivingEntityRenderState state, boolean isVisible, boolean isTranslucent, boolean isGlowing) {
-        return RenderType.entityTranslucent(TEXTURE);
+        return RenderTypes.entityTranslucent(TEXTURE);
     }
 }
-
