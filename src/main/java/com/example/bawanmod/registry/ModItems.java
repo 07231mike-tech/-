@@ -27,7 +27,9 @@ public class ModItems {
     public static final Item BAWAN_SPAWN_EGG = Registry.register(
             BuiltInRegistries.ITEM,
             BAWAN_SPAWN_EGG_KEY,
-            new SpawnEggItem(ModEntities.BAWAN, new Item.Properties().setId(BAWAN_SPAWN_EGG_KEY))
+            new SpawnEggItem(new Item.Properties()
+                    .setId(BAWAN_SPAWN_EGG_KEY)
+                    .spawnEgg(ModEntities.BAWAN))
     );
 
     public static void register() {}
