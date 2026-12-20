@@ -1,3 +1,18 @@
+name: Build Mod
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.6.0'
       - name: Generate Ba-wan Textures
         run: |
           python3 -c "
@@ -12,52 +27,59 @@
                   f.write(b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', ihdr) + chunk(b'IDAT', zlib.compress(raw)) + chunk(b'IEND', b''))
 
           # 1. 肉圓實體貼圖 (64x64)
-          ent = [0] * (64 * 64 * 4)
+          ent = bytearray(64 * 64 * 4)
           for y in range(64):
               for x in range(64):
                   i = (y * 64 + x) * 4
                   if y < 24:
-                      ent[i:i+4] = [245, 238, 215, 175]
+                      ent[i:i+4] = bytes.fromhex('f5eed7af')
                       if 12 <= x < 24 and y < 12:
-                          ent[i:i+4] = [225, 105, 85, 220]
+                          ent[i:i+4] = bytes.fromhex('e16955dc')
                   elif y < 40 and x < 32:
-                      ent[i:i+4] = [215, 185, 110, 255] if (x + y) % 5 == 0 else [115, 65, 45, 255]
+                      ent[i:i+4] = bytes.fromhex('d7b96eff') if (x + y) % 5 == 0 else bytes.fromhex('73412dff')
           write_png('src/main/resources/assets/bawanmod/textures/entity/bawan.png', 64, 64, ent)
 
-          # 2. 精緻「肉圓球」物品貼圖 (16x16)：深色外框 + 立體陰影 + 甜辣醬 + 香菜
-          art = [
-              '................',
-              '.....OOOOOO.....',
-              '...OOHHHHHHOO...',
-              '..OHHHSSSSHHHO..',
-              '.OHHHSSGGSSHHHO.',
-              '.OHHSSSSSSSSSHO.',
-              'OHHHSSSSSSSSHHHO',
-              'OHHHHSSSSSSHHHHO',
-              'OHHHHHHHHHHHHHHO',
-              'OHHHHHHHHHHHHHHO',
-              '.OHHHHHHHHHHHHO.',
-              '.OSSSSSSSSSSSSO.',
-              '..OOSSSSSSSSOO..',
-              '....OOOOOOOO....',
-              '................',
+          # 2. 精緻「肉圓球」物品貼圖 (16x16)
+          art = (
               '................'
-          ]
+              '.....OOOOOO.....'
+              '...OOHHHHHHOO...'
+              '..OHHHSSSSHHHO..'
+              '.OHHHSSGGSSHHHO.'
+              '.OHHSSSSSSSSSHO.'
+              'OHHHSSSSSSSSHHHO'
+              'OHHHHSSSSSSHHHHO'
+              'OHHHHHHHHHHHHHHO'
+              'OHHHHHHHHHHHHHHO'
+              '.OHHHHHHHHHHHHO.'
+              '.OSSSSSSSSSSSSO.'
+              '..OOSSSSSSSSOO..'
+              '....OOOOOOOO....'
+              '................'
+              '................'
+          )
           pal = {
-              '.':,         # 透明背景
-              'O':,  # 深褐外框線
-              'H':, # Q彈米白外皮
-              'S':, # 底部陰影 / 醬汁邊緣
-              'G': [65, 175, 70, 255]    # 頂部香菜綠葉
+              '.': '00000000',
+              'O': '4a3222ff',
+              'H': 'f7eed6ff',
+              'S': 'd8c8a2ff',
+              'G': '41af46ff'
           }
-          itm = []
-          for y, row in enumerate(art):
-              for x, ch in enumerate(row):
-                  if ch == 'S' and y <= 7:
-                      itm.extend([228, 92, 72, 255]) # 上半部的 S 畫成粉橘色甜辣醬
-                  else:
-                      itm.extend(pal[ch])
+          itm = bytearray()
+          for idx, ch in enumerate(art):
+              y = idx // 16
+              if ch == 'S' and y <= 7:
+                  itm.extend(bytes.fromhex('e45c48ff'))
+              else:
+                  itm.extend(bytes.fromhex(pal[ch]))
           write_png('src/main/resources/assets/bawanmod/textures/item/bawan_ball.png', 16, 16, itm)
           "
+      - name: Build with Gradle
+        run: gradle build
+      - name: Upload Mod Jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: bawan-mod-26.3
+          path: build/libs/*.jar
 
 
