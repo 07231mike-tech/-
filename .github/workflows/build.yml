@@ -39,39 +39,35 @@ jobs:
                       ent[i:i+4] = bytes.fromhex('d7b96eff') if (x + y) % 5 == 0 else bytes.fromhex('73412dff')
           write_png('src/main/resources/assets/bawanmod/textures/entity/bawan.png', 64, 64, ent)
 
-          # 2. 精緻「肉圓球」物品貼圖 (16x16)
+          # 2. 依你提供的像素圖製作「肉圓球」物品貼圖 (16x16)
           art = (
               '................'
-              '.....OOOOOO.....'
-              '...OOHHHHHHOO...'
-              '..OHHHSSSSHHHO..'
-              '.OHHHSSGGSSHHHO.'
-              '.OHHSSSSSSSSSHO.'
-              'OHHHSSSSSSSSHHHO'
-              'OHHHHSSSSSSHHHHO'
-              'OHHHHHHHHHHHHHHO'
-              'OHHHHHHHHHHHHHHO'
-              '.OHHHHHHHHHHHHO.'
-              '.OSSSSSSSSSSSSO.'
-              '..OOSSSSSSSSOO..'
-              '....OOOOOOOO....'
+              '.....PPPPPP.....'
+              '...PPPPPPPPPP...'
+              '..PPPPPPPPPPPP..'
+              '.PPWPPPPWWPPWPP.'
+              '.PPWWPPWWWWWWPP.'
+              '.PWWWWWWWWWWWP..'
+              '.PWWWMMMMMMWWW..'
+              '.PWWMBBMMBBMWW..'
+              '.PWWMBMMBBMMWW..'
+              '.PWWMMBBMMBMWW..'
+              '..WWMMMMMMMMWW..'
+              '...WWWWWWWWWW...'
+              '................'
               '................'
               '................'
           )
           pal = {
-              '.': '00000000',
-              'O': '4a3222ff',
-              'H': 'f7eed6ff',
-              'S': 'd8c8a2ff',
-              'G': '41af46ff'
+              '.': '00000000', # 透明背景
+              'P': 'f6a8a8ff', # 頂部粉紅甜辣醬
+              'W': 'fdf8dcff', # 米白半透明外皮
+              'M': 'c8641eff', # 焦糖棕肉餡
+              'B': 'f7ea9aff'  # 淺黃筍丁條紋
           }
           itm = bytearray()
-          for idx, ch in enumerate(art):
-              y = idx // 16
-              if ch == 'S' and y <= 7:
-                  itm.extend(bytes.fromhex('e45c48ff'))
-              else:
-                  itm.extend(bytes.fromhex(pal[ch]))
+          for ch in art:
+              itm.extend(bytes.fromhex(pal[ch]))
           write_png('src/main/resources/assets/bawanmod/textures/item/bawan_ball.png', 16, 16, itm)
           "
       - name: Build with Gradle
@@ -81,5 +77,3 @@ jobs:
         with:
           name: bawan-mod-26.3
           path: build/libs/*.jar
-
-
