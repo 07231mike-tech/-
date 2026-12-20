@@ -66,7 +66,7 @@ public class BawanEntity extends PathfinderMob {
                     if (!player.getAbilities().instabuild) {
                         stack.shrink(1);
                     }
-                    this.playSound(SoundEvents.GENERIC_EAT, 1.0f, 1.0f);
+                    this.playSound(SoundEvents.GENERIC_EAT.value(), 1.0f, 1.0f);
                 }
             }
             return InteractionResult.SUCCESS;
